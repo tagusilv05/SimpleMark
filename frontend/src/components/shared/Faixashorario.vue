@@ -134,43 +134,45 @@ function atualizar(i, campo, valor) {
         </span>
         <span class="mr-auto text-xs font-semibold text-[#0b2f5b]">Define o Horário</span>
 
-        <input
-          type="time"
-          :value="f.inicio"
-          :disabled="Boolean(f.ocupado)"
-          aria-label="Início"
-          class="w-28 rounded-md border border-[#dfe5f1] bg-white px-2.5 py-1.5 text-xs font-medium text-[#0b2f5b] outline-none focus:ring-2 focus:ring-[#0b2f5b]/30 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-gray-400"
-          @input="atualizar(i, 'inicio', $event.target.value)"
-          @change="atualizar(i, 'inicio', $event.target.value)"
-        />
-        <span class="text-[11px] text-gray-500">até</span>
-        <input
-          type="time"
-          :value="f.fim"
-          :disabled="Boolean(f.ocupado)"
-          aria-label="Fim"
-          class="w-28 rounded-md border border-[#dfe5f1] bg-white px-2.5 py-1.5 text-xs font-medium text-[#0b2f5b] outline-none focus:ring-2 focus:ring-[#0b2f5b]/30 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-gray-400"
-          @input="atualizar(i, 'fim', $event.target.value)"
-          @change="atualizar(i, 'fim', $event.target.value)"
-        />
+        <div class="flex w-full shrink-0 items-center gap-2 sm:w-auto">
+          <input
+            type="time"
+            :value="f.inicio"
+            :disabled="Boolean(f.ocupado)"
+            aria-label="Início"
+            class="min-w-0 flex-1 rounded-md border border-[#dfe5f1] bg-white px-2.5 py-1.5 text-xs font-medium text-[#0b2f5b] outline-none focus:ring-2 focus:ring-[#0b2f5b]/30 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-gray-400 sm:w-28 sm:flex-none"
+            @input="atualizar(i, 'inicio', $event.target.value)"
+            @change="atualizar(i, 'inicio', $event.target.value)"
+          />
+          <span class="shrink-0 text-[11px] text-gray-500">até</span>
+          <input
+            type="time"
+            :value="f.fim"
+            :disabled="Boolean(f.ocupado)"
+            aria-label="Fim"
+            class="min-w-0 flex-1 rounded-md border border-[#dfe5f1] bg-white px-2.5 py-1.5 text-xs font-medium text-[#0b2f5b] outline-none focus:ring-2 focus:ring-[#0b2f5b]/30 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-gray-400 sm:w-28 sm:flex-none"
+            @input="atualizar(i, 'fim', $event.target.value)"
+            @change="atualizar(i, 'fim', $event.target.value)"
+          />
 
-        <span
-          v-if="f.ocupado"
-          class="rounded-md bg-white px-2 py-1 text-[10px] font-semibold text-[#0b2f5b]"
-        >
-          Reservado
-        </span>
-        <button
-          v-else
-          type="button"
-          class="cursor-pointer p-1 text-red-500 hover:text-red-700"
-          aria-label="Remover faixa de horário"
-          @click="remover(i)"
-        >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" />
-          </svg>
-        </button>
+          <span
+            v-if="f.ocupado"
+            class="shrink-0 rounded-md bg-white px-2 py-1 text-[10px] font-semibold text-[#0b2f5b]"
+          >
+            Reservado
+          </span>
+          <button
+            v-else
+            type="button"
+            class="shrink-0 cursor-pointer p-1 text-red-500 hover:text-red-700"
+            aria-label="Remover faixa de horário"
+            @click="remover(i)"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" />
+            </svg>
+          </button>
+        </div>
       </li>
     </ul>
 
