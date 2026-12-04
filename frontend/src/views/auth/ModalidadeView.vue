@@ -29,7 +29,6 @@ const modalidades = computed(() =>
     : [
         { label: 'Paciente', rota: 'login/paciente' },
         { label: 'Profissional de Saúde', rota: 'login/profissional' },
-        { label: 'Administrador', rota: 'login/administrador' },
       ],
 )
 
